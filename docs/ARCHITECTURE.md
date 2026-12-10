@@ -84,6 +84,8 @@ The permission map lives in `src/config/rbac.ts`. Navigation and the proxy read 
 
 Auth.js v5 credentials provider, JWT sessions (required for credentials). Passwords are bcrypt hashes. `AUTH_SECRET` signs the cookie. The browser login posts to `/api/auth/*`. Registration creates an organization and an org admin, then signs that person in.
 
+The session cookie name follows `AUTH_URL`. An `https` origin uses `__Secure-authjs.session-token`, and that name is also the JWT salt. An `http` origin uses `authjs.session-token`. The proxy reads whichever of those cookies is present, so route protection matches the session route handler in local HTTP and in production HTTPS.
+
 Role changes apply on the next request because `getActor` re-reads the user. The JWT is only a hint for the proxy.
 
 ## Data model

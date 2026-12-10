@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { getToken } from "next-auth/jwt";
 
 import { ROUTE_GUARDS } from "@/config/navigation";
 import { can, type Role } from "@/config/rbac";
+import { readSessionToken } from "@/lib/auth-token";
 
 const APP_PREFIXES = [
   "/dashboard",
@@ -24,10 +24,7 @@ function isAppPath(pathname: string) {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const token = await getToken({
-    req: request,
-    secret: process.env.AUTH_SECRET,
-  });
+  const token = await readSessionToken(request);
   const isLoggedIn = Boolean(token?.sub);
   const onApp = isAppPath(pathname);
 
