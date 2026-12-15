@@ -1,5 +1,6 @@
 import { PricingGrid } from "@/components/marketing/pricing-grid";
-import { SiteFooter, SiteHeader } from "@/components/marketing/site-header";
+import { SiteFooter } from "@/components/marketing/site-footer";
+import { SiteHeader } from "@/components/marketing/site-header";
 
 export const metadata = { title: "Pricing" };
 
