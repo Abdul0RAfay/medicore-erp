@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 
+import { slots } from "@/components/marketing/slot-image";
 import { cn } from "@/lib/utils";
 
 export function Band({
@@ -70,33 +72,38 @@ export function CtaBand({
   secondary?: { href: string; label: string };
 }) {
   return (
-    <Band tone="ink" className="border-b-0">
-      <div className="grid items-end gap-10 lg:grid-cols-[1.4fr_0.8fr]">
-        <div>
-          <Eyebrow className="text-copper">Next</Eyebrow>
-          <h2 className="mt-3 max-w-xl text-4xl text-balance text-paper md:text-5xl">{title}</h2>
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-paper/75">{text}</p>
-        </div>
-        <div className="flex flex-col items-start gap-3 lg:items-end">
-          {primary ? (
-            <Link
-              href={primary.href}
-              className="inline-flex h-11 items-center bg-paper px-5 text-sm font-medium text-ink hover:bg-paper/90"
-            >
-              {primary.label}
-            </Link>
-          ) : null}
-          {secondary ? (
-            <Link
-              href={secondary.href}
-              className="text-sm text-paper underline decoration-copper underline-offset-4 hover:decoration-paper"
-            >
-              {secondary.label}
-            </Link>
-          ) : null}
+    <section className="relative isolate min-h-[28rem] overflow-hidden border-t border-rule">
+      <Image
+        src="/images/cta-band.webp"
+        alt={slots["cta-band"].alt}
+        fill
+        sizes="100vw"
+        className="object-cover object-[72%_center]"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-paper/90 via-paper/55 to-transparent" />
+      <div className="relative mx-auto flex min-h-[28rem] w-full max-w-[1180px] items-center px-5 py-16 md:px-8 md:py-20">
+        <div className="max-w-md">
+          <Eyebrow>Next</Eyebrow>
+          <h2 className="mt-3 text-4xl text-balance text-ink md:text-5xl">{title}</h2>
+          <p className="mt-4 text-sm leading-relaxed text-ink/80">{text}</p>
+          <div className="mt-8 flex flex-col items-start gap-3">
+            {primary ? (
+              <Link
+                href={primary.href}
+                className="inline-flex h-11 items-center bg-ink px-5 text-sm font-medium text-paper hover:bg-ink/90"
+              >
+                {primary.label}
+              </Link>
+            ) : null}
+            {secondary ? (
+              <Link href={secondary.href} className="text-sm text-ink underline decoration-copper underline-offset-4">
+                {secondary.label}
+              </Link>
+            ) : null}
+          </div>
         </div>
       </div>
-    </Band>
+    </section>
   );
 }
 

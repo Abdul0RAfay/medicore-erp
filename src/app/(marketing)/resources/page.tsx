@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { posts } from "@/components/marketing/content";
+import { PhotoFrame } from "@/components/marketing/photos";
 import { Band, CtaBand, Eyebrow } from "@/components/marketing/sections";
 
 export const metadata = {
@@ -13,13 +14,16 @@ export default function ResourcesPage() {
     <>
       <Band innerClassName="pt-14 md:pt-20">
         <Eyebrow>Journal</Eyebrow>
-        <div className="mt-4 grid gap-8 lg:grid-cols-12">
-          <h1 className="text-[clamp(2.8rem,6vw,4.8rem)] leading-[0.92] text-balance lg:col-span-8">
-            Field notes, not a content calendar.
-          </h1>
-          <p className="text-sm leading-relaxed text-muted-foreground lg:col-span-4 lg:pt-3">
-            Short essays on the operations MediCore is for: the discharge bill, the night roster, the reorder list, the audit row. No product announcements dressed as advice.
-          </p>
+        <div className="mt-4 grid items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h1 className="text-[clamp(2.8rem,6vw,4.8rem)] leading-[0.92] text-balance">
+              Field notes, not a content calendar.
+            </h1>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Short essays on the operations MediCore is for: the discharge bill, the night roster, the reorder list, the audit row. No product announcements dressed as advice.
+            </p>
+          </div>
+          <PhotoFrame id="journal" priority ratio="aspect-[4/3]" sizes="(min-width: 1024px) 420px, 100vw" className="lg:col-span-5" />
         </div>
         <ol className="mt-12 border-t border-rule">
           {posts.map((post, index) => (

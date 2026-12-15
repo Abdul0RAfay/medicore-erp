@@ -1,3 +1,4 @@
+import { PhotoFrame } from "@/components/marketing/photos";
 import { securityFaqs } from "@/components/marketing/content";
 import { Band, CtaBand, Eyebrow, FaqList } from "@/components/marketing/sections";
 
@@ -55,6 +56,7 @@ export default function SecurityPage() {
             Healthcare software gets asked for HIPAA, encryption, and an audit trail, often in that order and often vaguely. This page is the specific list: what runs in the product, and what a security review should not pretend is there.
           </p>
         </div>
+        <PhotoFrame id="security" priority ratio="aspect-[16/9]" sizes="(min-width: 1024px) 1100px, 100vw" className="mt-10" />
       </Band>
 
       <Band tone="card" id="controls">

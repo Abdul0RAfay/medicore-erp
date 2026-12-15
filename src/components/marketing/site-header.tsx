@@ -16,22 +16,20 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
-import { productLinks, solutionLinks } from "./content";
+import { moreLinks, productLinks, solutionLinks } from "./content";
 import { Wordmark } from "./wordmark";
 
 const SIMPLE = [
+  { href: "/customers", label: "Customers" },
   { href: "/pricing", label: "Pricing" },
   { href: "/security", label: "Security" },
-  { href: "/customers", label: "Customers" },
-  { href: "/resources", label: "Journal" },
-  { href: "/about", label: "About" },
 ];
 
-type OpenMenu = "product" | "solutions" | null;
+type OpenMenu = "product" | "solutions" | "more" | null;
 
 function itemCurrent(pathname: string, href: string) {
   const path = href.split("#")[0];
-  return pathname === path;
+  return pathname === path || pathname.startsWith(`${path}/`);
 }
 
 export function SiteHeader() {
@@ -59,8 +57,9 @@ export function SiteHeader() {
   }, []);
 
   const menus = {
-    product: { label: "Product", href: "/product", links: productLinks },
-    solutions: { label: "Solutions", href: "/solutions", links: solutionLinks },
+    product: { label: "Product", href: "/product", links: productLinks, aside: "Six desks, one organization." },
+    solutions: { label: "Solutions", href: "/solutions", links: solutionLinks, aside: "Three kinds of building." },
+    more: { label: "More", href: "/about", links: moreLinks, aside: "Journal, roles, and the fine print." },
   } as const;
 
   return (
@@ -71,13 +70,15 @@ export function SiteHeader() {
           {(Object.keys(menus) as Array<keyof typeof menus>).map((key) => {
             const menu = menus[key];
             const expanded = open === key;
+            const active =
+              itemCurrent(pathname, menu.href) || menu.links.some((link) => itemCurrent(pathname, link.href));
             return (
               <button
                 key={key}
                 type="button"
                 className={cn(
                   "text-sm text-muted-foreground hover:text-ink",
-                  (expanded || itemCurrent(pathname, menu.href)) && "text-ink",
+                  (expanded || active) && "text-ink",
                 )}
                 aria-expanded={expanded}
                 aria-controls={panelId}
@@ -120,12 +121,8 @@ export function SiteHeader() {
                 <SheetTitle className="font-display text-2xl">Index</SheetTitle>
               </SheetHeader>
               <MobileGroup title="Product" href="/product" links={productLinks} onNavigate={() => setMobile(false)} />
-              <MobileGroup
-                title="Solutions"
-                href="/solutions"
-                links={solutionLinks}
-                onNavigate={() => setMobile(false)}
-              />
+              <MobileGroup title="Solutions" href="/solutions" links={solutionLinks} onNavigate={() => setMobile(false)} />
+              <MobileGroup title="More" href="/about" links={moreLinks} onNavigate={() => setMobile(false)} />
               <ul className="grid gap-2 px-4 pb-4">
                 {SIMPLE.map((item) => (
                   <li key={item.href}>
@@ -164,15 +161,13 @@ export function SiteHeader() {
             </ul>
             <div className="border-l border-rule pl-6">
               <p className="text-[0.72rem] tracking-[0.18em] text-copper uppercase">On this floor</p>
-              <p className="mt-3 font-display text-2xl tracking-tight">
-                {open === "product" ? "Seven modules, one organization." : "Four kinds of building."}
-              </p>
+              <p className="mt-3 font-display text-2xl tracking-tight">{menus[open].aside}</p>
               <Link
                 href={menus[open].href}
                 className="mt-4 inline-block text-sm underline decoration-copper underline-offset-4"
                 onClick={() => setOpen(null)}
               >
-                {open === "product" ? "Read the product" : "Read the solutions"}
+                {open === "product" ? "Product overview" : open === "solutions" ? "Solutions overview" : "About MediCore"}
               </Link>
             </div>
           </div>

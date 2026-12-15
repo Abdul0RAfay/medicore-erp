@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { comparison, pricingFaqs, tiers } from "@/components/marketing/content";
+import { SlotImage } from "@/components/marketing/slot-image";
 import { Band, CtaBand, Eyebrow, FaqList } from "@/components/marketing/sections";
 import { cn } from "@/lib/utils";
 
@@ -14,13 +15,16 @@ export default function PricingPage() {
     <>
       <Band innerClassName="pt-14 md:pt-20">
         <Eyebrow>Pricing</Eyebrow>
-        <div className="mt-4 grid gap-8 lg:grid-cols-12">
-          <h1 className="text-[clamp(2.8rem,6vw,4.8rem)] leading-[0.92] text-balance lg:col-span-8">
-            Priced by the building, not by the seat you forgot to count.
-          </h1>
-          <p className="text-sm leading-relaxed text-muted-foreground lg:col-span-4 lg:pt-3">
-            Clinic is the front desk, the chart, the board, and the bill. Hospital adds the shelf, the bench, and the roster. Group is more than one organization, with a security review before anyone goes live.
-          </p>
+        <div className="mt-4 grid items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h1 className="text-[clamp(2.8rem,6vw,4.8rem)] leading-[0.92] text-balance">
+              Priced by the building, not by the seat you forgot to count.
+            </h1>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Clinic is the front desk, the chart, the board, and the bill. Hospital adds the shelf, the bench, and the roster. Group is more than one organization, with a security review before anyone goes live.
+            </p>
+          </div>
+          <SlotImage name="pricing-cover" ratio="aspect-[16/9]" sizes="(min-width: 1024px) 420px, 100vw" className="lg:col-span-5" />
         </div>
         <div className="mt-12 grid gap-px border border-rule bg-rule lg:grid-cols-3">
           {tiers.map((tier) => (
