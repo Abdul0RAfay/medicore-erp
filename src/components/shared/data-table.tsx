@@ -29,7 +29,7 @@ export function DataTable<TData extends object>({
   });
 
   return (
-    <div className="overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
+    <div className="overflow-hidden border border-rule bg-card">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((group) => (

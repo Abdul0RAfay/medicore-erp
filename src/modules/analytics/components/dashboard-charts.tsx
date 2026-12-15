@@ -12,17 +12,42 @@ import {
   YAxis,
 } from "recharts";
 
+const axis = { fontSize: 12, fill: "var(--muted-foreground)" };
+const grid = { stroke: "var(--border)", strokeDasharray: "2 4" };
+
+function Tip({
+  active,
+  payload,
+  label,
+}: {
+  active?: boolean;
+  payload?: { name?: string; value?: number; color?: string }[];
+  label?: string;
+}) {
+  if (!active || !payload?.length) return null;
+  return (
+    <div className="border border-rule bg-card px-3 py-2 text-xs shadow-none">
+      <p className="font-medium">{label}</p>
+      {payload.map((item) => (
+        <p key={item.name} className="mt-1 text-muted-foreground tabular-nums">
+          {item.name} · {item.value}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 export function RevenueChart({ data }: { data: { month: string; billed: number; collected: number }[] }) {
   return (
     <div className="h-64">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data}>
-          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-          <XAxis dataKey="month" tick={{ fontSize: 12 }} />
-          <YAxis tick={{ fontSize: 12 }} />
-          <Tooltip />
-          <Line type="monotone" dataKey="billed" stroke="#0f766e" strokeWidth={2} dot={false} />
-          <Line type="monotone" dataKey="collected" stroke="#14b8a6" strokeWidth={2} dot={false} />
+          <CartesianGrid {...grid} />
+          <XAxis dataKey="month" tick={axis} axisLine={false} tickLine={false} />
+          <YAxis tick={axis} axisLine={false} tickLine={false} width={40} />
+          <Tooltip content={<Tip />} />
+          <Line type="monotone" dataKey="billed" name="Billed" stroke="var(--chart-1)" strokeWidth={1.75} dot={false} />
+          <Line type="monotone" dataKey="collected" name="Collected" stroke="var(--chart-2)" strokeWidth={1.75} dot={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -34,11 +59,11 @@ export function VolumeChart({ data }: { data: { day: string; appointments: numbe
     <div className="h-64">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data}>
-          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-          <XAxis dataKey="day" tick={{ fontSize: 12 }} />
-          <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
-          <Tooltip />
-          <Bar dataKey="appointments" fill="#0f766e" radius={[6, 6, 0, 0]} />
+          <CartesianGrid {...grid} vertical={false} />
+          <XAxis dataKey="day" tick={axis} axisLine={false} tickLine={false} />
+          <YAxis allowDecimals={false} tick={axis} axisLine={false} tickLine={false} width={28} />
+          <Tooltip content={<Tip />} />
+          <Bar dataKey="appointments" name="Visits" fill="var(--chart-1)" radius={0} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -49,13 +74,13 @@ export function StockChart({ data }: { data: { name: string; onHand: number; reo
   return (
     <div className="h-64">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} layout="vertical" margin={{ left: 24 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-          <XAxis type="number" tick={{ fontSize: 12 }} />
-          <YAxis type="category" dataKey="name" width={110} tick={{ fontSize: 11 }} />
-          <Tooltip />
-          <Bar dataKey="onHand" fill="#0f766e" radius={[0, 6, 6, 0]} />
-          <Bar dataKey="reorder" fill="#99f6e4" radius={[0, 6, 6, 0]} />
+        <BarChart data={data} layout="vertical" margin={{ left: 8 }}>
+          <CartesianGrid {...grid} horizontal={false} />
+          <XAxis type="number" tick={axis} axisLine={false} tickLine={false} />
+          <YAxis type="category" dataKey="name" width={120} tick={axis} axisLine={false} tickLine={false} />
+          <Tooltip content={<Tip />} />
+          <Bar dataKey="onHand" name="On hand" fill="var(--chart-1)" radius={0} />
+          <Bar dataKey="reorder" name="Reorder" fill="var(--chart-2)" radius={0} />
         </BarChart>
       </ResponsiveContainer>
     </div>

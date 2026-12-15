@@ -7,9 +7,9 @@ export const metadata = { title: "Access restricted" };
 
 export default function ForbiddenPage() {
   return (
-    <div className="mx-auto max-w-lg rounded-xl bg-card p-8 text-center ring-1 ring-foreground/10">
-      <p className="text-sm font-medium tracking-[0.16em] text-primary uppercase">Restricted</p>
-      <h1 className="mt-2 text-2xl font-semibold">Your role cannot open this area</h1>
+    <div className="mx-auto max-w-lg border border-rule bg-card px-8 py-10">
+      <p className="text-[0.72rem] font-medium tracking-[0.18em] text-copper uppercase">Restricted</p>
+      <h1 className="mt-3 text-4xl">Your role cannot open this area</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         MediCore keeps clinical, financial, and operational records separated by role. Ask an
         organization admin if you need access.

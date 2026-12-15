@@ -11,7 +11,7 @@ export function PageSkeleton() {
 export function ShellSkeleton() {
   return (
     <div className="flex min-h-screen">
-      <div className="hidden w-64 bg-[#10242a] lg:block" />
+      <div className="hidden w-64 bg-sidebar lg:block" />
       <div className="flex-1 p-8">
         <PageSkeleton />
       </div>

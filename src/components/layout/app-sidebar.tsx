@@ -45,23 +45,19 @@ export function AppSidebar({
   const pathname = usePathname();
 
   return (
-    <div className="flex h-full flex-col bg-[#10242a] text-slate-100">
-      <div className="flex items-center gap-3 px-5 py-5">
-        <div className="flex size-9 items-center justify-center rounded-xl bg-teal-400 font-semibold text-slate-950">
-          M
-        </div>
-        <div>
-          <p className="text-sm font-semibold tracking-tight">MediCore</p>
-          <p className="max-w-[160px] truncate text-xs text-slate-400">{organization}</p>
-        </div>
-      </div>
-      <nav className="flex-1 space-y-5 overflow-y-auto px-3 pb-6">
+    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
+      <Link href="/dashboard" onClick={onNavigate} className="block border-b border-sidebar-border px-5 py-5">
+        <span className="font-display text-[1.7rem] leading-none tracking-tight">MediCore</span>
+        <span className="mt-3 block h-px w-8 bg-copper" aria-hidden />
+        <span className="mt-3 block truncate text-xs text-sidebar-foreground/65">{organization}</span>
+      </Link>
+      <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5" aria-label="Application">
         {sections.map((section) => (
           <div key={section.title}>
-            <p className="px-3 pb-2 text-[11px] font-medium tracking-[0.16em] text-slate-500 uppercase">
+            <p className="px-3 pb-2 text-[10px] font-medium tracking-[0.18em] text-sidebar-foreground/45 uppercase">
               {section.title}
             </p>
-            <ul className="space-y-1">
+            <ul className="space-y-0.5">
               {section.items.map((item) => {
                 const Icon = ICONS[item.icon];
                 const active = item.exact
@@ -72,12 +68,14 @@ export function AppSidebar({
                     <Link
                       href={item.href}
                       onClick={onNavigate}
+                      aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-white",
-                        active && "bg-teal-400/15 text-teal-200",
+                        "relative flex items-center gap-2.5 px-3 py-2 text-sm text-sidebar-foreground/75 hover:bg-sidebar-accent hover:text-sidebar-foreground",
+                        active && "bg-sidebar-accent text-sidebar-foreground",
                       )}
                     >
-                      <Icon className="size-4" />
+                      {active ? <span className="absolute top-1 bottom-1 left-0 w-0.5 bg-copper" aria-hidden /> : null}
+                      <Icon className="size-4 opacity-80" />
                       {item.label}
                     </Link>
                   </li>

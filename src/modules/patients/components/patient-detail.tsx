@@ -146,7 +146,7 @@ function RecordCard({ title, children }: { title: string; children: React.ReactN
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{title}</CardTitle>
+        <CardTitle className="font-display text-xl">{title}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">{children}</CardContent>
     </Card>

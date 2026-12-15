@@ -65,7 +65,7 @@ export async function AppointmentsScreen({
                 </CardHeader>
                 <CardContent className="space-y-2">
                   {schedule.rows.filter((row) => row.day === day.key).map((row) => (
-                    <div key={row.id} className="rounded-lg bg-muted/70 p-2 text-xs">
+                    <div key={row.id} className="border border-rule bg-muted/50 p-2 text-xs">
                       <p className="font-medium">{row.time}</p>
                       <p>{row.patient}</p>
                       <p className="text-muted-foreground">{row.doctor}</p>
@@ -79,7 +79,7 @@ export async function AppointmentsScreen({
         </TabsContent>
         <TabsContent value="list" className="space-y-2">
           {schedule.rows.map((row) => (
-            <div key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-card px-4 py-3 ring-1 ring-foreground/10">
+            <div key={row.id} className="flex flex-wrap items-center justify-between gap-3 border border-rule bg-card px-4 py-3">
               <div>
                 <p className="text-sm font-medium">{row.patient} · {row.time}</p>
                 <p className="text-xs text-muted-foreground">{row.doctor} · {row.reason}</p>
