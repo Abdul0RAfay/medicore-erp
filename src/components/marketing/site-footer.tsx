@@ -32,7 +32,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="flex flex-col gap-3 pt-6 text-xs text-paper/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} MediCore. All rights reserved.</p>
+          <p>© 2026 MediCore. All rights reserved.</p>
           <p className="flex gap-4">
             <Link href="/login" className="hover:text-paper">
               Sign in

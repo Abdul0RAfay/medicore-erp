@@ -301,6 +301,7 @@ export const tiers = [
     unit: "per site, monthly",
     summary: "One location, a front desk, clinicians, and a billing desk.",
     points: ["Up to 25 staff accounts", "Patients, scheduling, and billing", "Claim status on the invoice", "Email support on business days"],
+    featured: false,
   },
   {
     name: "Hospital",
@@ -316,6 +317,7 @@ export const tiers = [
     unit: "several organizations",
     summary: "More than one tenant, with a security review before go-live.",
     points: ["Separate organizations, separate charts", "Implementation on site", "Security review of the controls you rely on", "A named contact for the rollout"],
+    featured: false,
   },
 ] as const;
 

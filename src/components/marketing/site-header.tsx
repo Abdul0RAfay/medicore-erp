@@ -36,18 +36,23 @@ function itemCurrent(pathname: string, href: string) {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [open, setOpen] = useState<OpenMenu>(null);
-  const [mobile, setMobile] = useState(false);
+  const [menu, setMenu] = useState<{ path: string; open: OpenMenu }>({ path: pathname, open: null });
+  const [mobileState, setMobileState] = useState({ path: pathname, open: false });
+  const open = menu.path === pathname ? menu.open : null;
+  const mobile = mobileState.path === pathname ? mobileState.open : false;
   const panelId = useId();
 
-  useEffect(() => {
-    setOpen(null);
-    setMobile(false);
-  }, [pathname]);
+  function setOpen(next: OpenMenu) {
+    setMenu({ path: pathname, open: next });
+  }
+
+  function setMobile(next: boolean) {
+    setMobileState({ path: pathname, open: next });
+  }
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(null);
+      if (event.key === "Escape") setMenu((current) => ({ ...current, open: null }));
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
