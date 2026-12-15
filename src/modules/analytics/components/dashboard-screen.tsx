@@ -16,13 +16,18 @@ export async function DashboardScreen() {
   return <DashboardView actor={actor} data={data} />;
 }
 
-function changeLabel(current: number, previous: number, against: string) {
-  if (previous <= 0 && current <= 0) return `Flat ${against}`;
-  if (previous <= 0) return `Up from zero ${against}`;
-  const delta = Math.round(((current - previous) / previous) * 100);
-  if (delta === 0) return `Flat ${against}`;
-  const direction = delta > 0 ? "Up" : "Down";
-  return `${direction} ${Math.abs(delta)}% ${against}`;
+function appointmentNote(today: number, otherDays: { appointments: number }[]) {
+  const rest = otherDays.reduce((sum, day) => sum + day.appointments, 0);
+  if (today === 0 && rest === 0) return "Clear for the week";
+  if (rest === 0) return "Nothing else booked this week";
+  return `${rest} more across the other six days`;
+}
+
+function collectedNote(current: number, previous: number | undefined) {
+  if (!current) return "Nothing posted this month";
+  if (!previous) return "No collections last month";
+  if (current === previous) return "Level with last month";
+  return current > previous ? "Above last month" : "Below last month";
 }
 
 function DashboardView({
@@ -34,11 +39,6 @@ function DashboardView({
 }) {
   const latest = data.revenue.at(-1);
   const prior = data.revenue.at(-2);
-  const todayVisits = data.volume[0]?.appointments ?? 0;
-  const otherDays = data.volume.slice(1);
-  const otherAverage = otherDays.length
-    ? otherDays.reduce((sum, day) => sum + day.appointments, 0) / otherDays.length
-    : 0;
 
   const cards = [
     can(actor.role, "patients:read")
@@ -48,14 +48,14 @@ function DashboardView({
       ? {
           label: "Appointments today",
           value: String(data.kpis.appointmentsToday),
-          note: changeLabel(todayVisits, otherAverage, "vs the rest of the week"),
+          note: appointmentNote(data.volume[0]?.appointments ?? 0, data.volume.slice(1)),
         }
       : null,
     can(actor.role, "billing:read")
       ? {
           label: "Collected this month",
           value: data.kpis.collected,
-          note: latest && prior ? changeLabel(latest.collected, prior.collected, "vs last month") : "This month",
+          note: collectedNote(latest?.collected ?? 0, prior?.collected),
         }
       : null,
     can(actor.role, "billing:read")
@@ -97,9 +97,9 @@ function DashboardView({
         description={`${actor.organizationName}. These figures are the work this role is responsible for.`}
       />
 
-      <div className="grid border border-rule bg-card sm:grid-cols-2 xl:grid-cols-4">
+      <div className="flex flex-wrap border border-rule bg-card">
         {cards.map((card) => (
-          <div key={card.label} className="border-b border-rule px-4 py-4 sm:border-r">
+          <div key={card.label} className="min-w-[11rem] flex-1 basis-1/2 border-r border-b border-rule px-4 py-4 xl:basis-1/4">
             <p className="text-[10px] tracking-[0.16em] text-muted-foreground uppercase">{card.label}</p>
             <p className="mt-2 font-display text-3xl tracking-tight tabular-nums">{card.value}</p>
             <p className="mt-2 text-xs text-copper">{card.note}</p>
@@ -143,7 +143,7 @@ function DashboardView({
         <section className="border border-rule bg-card">
           <div className="border-b border-rule px-4 py-4">
             <h2 className="text-2xl">Needs a person</h2>
-            <p className="mt-1 text-xs text-muted-foreground">Queues that are not empty.</p>
+            <p className="mt-1 text-xs text-muted-foreground">Open queues for this role.</p>
           </div>
           {alerts.length ? (
             <ul>
