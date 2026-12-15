@@ -1,22 +1,19 @@
-# MediCore ERP
+# MediCore
 
-Multi-tenant healthcare ERP for clinics and hospitals. One organization never sees another organization's patients, stock, or invoices. Eight roles see a different slice of the same hospital.
+Healthcare operations software for hospitals, clinics, diagnostic labs, and pharmacies. One organization never sees another organization's patients, stock, or invoices. Eight roles see a different slice of the same building.
 
-MediCore is a portfolio and pitch product: Next.js, TypeScript, MongoDB, and Auth.js, structured so a client engagement can grow one module at a time.
+The public site (product, solutions, pricing, security, customers, journal, contact) and the signed-in product ship as one Next.js app. Visual rules are in [docs/DESIGN.md](docs/DESIGN.md).
 
-## Product preview
+## Product surfaces
 
-Screenshots of the seeded Northbridge demo belong in `docs/screenshots/`. Until those captures are dropped in, this is the map of the product:
-
-| Placeholder | Screen |
+| Surface | What it covers |
 | --- | --- |
-| `docs/screenshots/landing.png` | Public pitch: modules, roles, pricing tiers |
-| `docs/screenshots/dashboard.png` | Role-aware KPIs, schedule, revenue, stock |
-| `docs/screenshots/patients.png` | Patient directory and chart (allergies, vitals, notes, prescriptions) |
-| `docs/screenshots/schedule.png` | Week calendar, statuses, doctor availability |
-| `docs/screenshots/billing.png` | Invoice lines, payments, insurance claim status |
-| `docs/screenshots/pharmacy.png` | Inventory, low-stock alerts, dispense queue |
-| `docs/screenshots/lab.png` | Test catalog, orders, result entry |
+| `/` | Home: the day on the floor, from chart to bill |
+| `/product` | Patient records, scheduling, billing, pharmacy, lab, staff, analytics |
+| `/solutions` | Hospitals, multi-specialty clinics, diagnostic labs, pharmacies |
+| `/pricing` | Clinic, hospital, and group tiers, with a comparison and FAQ |
+| `/security` | Tenant isolation, RBAC, audit, and what the product does not claim |
+| `/dashboard` | Role-aware figures, today's schedule, revenue, stock |
 
 ## Features
 
@@ -30,7 +27,7 @@ Screenshots of the seeded Northbridge demo belong in `docs/screenshots/`. Until 
 - Staff: directory, departments, weekly roster.
 - Analytics dashboard tuned to the signed-in role.
 - Audit log of the important writes.
-- Marketing site with placeholder pricing, light and dark mode, and an app shell whose navigation follows the role.
+- Marketing site (product, solutions, pricing, security, customers, journal, contact), light and dark mode, and an app shell whose navigation follows the role.
 
 ## Stack
 

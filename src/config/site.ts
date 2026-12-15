@@ -1,7 +1,8 @@
 export const siteConfig = {
   name: "MediCore",
-  product: "MediCore ERP",
-  tagline: "The operating system for modern clinics and hospitals.",
+  product: "MediCore",
+  tagline: "The chart, the roster, and the bill.",
   description:
-    "A multi-tenant healthcare ERP for patient records, scheduling, billing, pharmacy, laboratory, and staff — built to pitch, deploy, and extend.",
+    "Healthcare operations software for hospitals, multi-specialty clinics, diagnostic labs, and pharmacies. Patient records, scheduling, billing, pharmacy, laboratory, and staff — isolated per organization.",
+  url: "https://medicore-erp-iota.vercel.app",
 };
