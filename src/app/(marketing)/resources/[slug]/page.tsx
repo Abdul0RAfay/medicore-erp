@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { posts } from "@/components/marketing/content";
+import { PhotoFrame } from "@/components/marketing/photos";
 import { Band, CtaBand, Eyebrow } from "@/components/marketing/sections";
 
 export function generateStaticParams() {
@@ -28,6 +29,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <h1 className="mt-4 max-w-3xl text-[clamp(2.6rem,5vw,4.2rem)] leading-[0.95] text-balance">{post.title}</h1>
         <p className="mt-4 text-sm text-muted-foreground">{post.date}</p>
         <p className="mt-8 max-w-2xl font-display text-2xl leading-snug text-balance">{post.dek}</p>
+        <PhotoFrame id="journal" ratio="aspect-[16/9]" sizes="(min-width: 1024px) 720px, 100vw" className="mt-8 max-w-2xl" />
         <div className="mt-10 max-w-2xl space-y-5">
           {post.paragraphs.map((paragraph) => (
             <p key={paragraph.slice(0, 40)} className="text-base leading-relaxed text-ink/85">

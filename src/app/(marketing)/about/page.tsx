@@ -1,3 +1,5 @@
+import { PhotoFrame } from "@/components/marketing/photos";
+import { SlotImage } from "@/components/marketing/slot-image";
 import { Band, CtaBand, Eyebrow } from "@/components/marketing/sections";
 
 const weeks = [
@@ -45,6 +47,10 @@ export default function AboutPage() {
           <p className="text-sm leading-relaxed text-muted-foreground lg:col-span-4 lg:pt-3">
             MediCore is healthcare operations software. Hospitals, multi-specialty clinics, diagnostic labs, and pharmacies use it to keep the chart, the roster, and the bill in one organization.
           </p>
+        </div>
+        <div className="mt-10 grid gap-4 lg:grid-cols-12">
+          <PhotoFrame id="about" priority ratio="aspect-[16/9]" sizes="(min-width: 1024px) 760px, 100vw" className="lg:col-span-8" />
+          <SlotImage name="careers-team" ratio="aspect-[4/3]" sizes="(min-width: 1024px) 320px, 100vw" className="lg:col-span-4" />
         </div>
       </Band>
 

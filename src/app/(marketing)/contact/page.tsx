@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/marketing/contact-form";
+import { PhotoFrame } from "@/components/marketing/photos";
 import { Band, Eyebrow } from "@/components/marketing/sections";
 
 const steps = [
@@ -24,6 +25,7 @@ export default function ContactPage() {
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             Tell us the building and the desk that is currently keeping a side list. We answer at the work email, and the hour follows that desk.
           </p>
+          <PhotoFrame id="about" ratio="aspect-[16/9]" sizes="(min-width: 1024px) 440px, 100vw" className="mt-8" />
           <ol className="mt-10 border-t border-rule">
             {steps.map(([title, text], index) => (
               <li key={title} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-rule py-4">

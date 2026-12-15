@@ -51,6 +51,14 @@ Hover and menu open states use short opacity and color changes. `prefers-reduced
 
 The page background carries a 3px radial grain at very low contrast. It should disappear if you are not looking for it. Do not add gradient blobs, glassmorphism, or noise overlays that sit above content.
 
+`public/images/pattern-texture.webp` is an additional paper grain for a few bands. It is decorative (`alt=""`). Do not stretch it as a hero.
+
+A second set of frames is addressed by filename (`home-workflow-intake.webp`, `cta-band.webp`, and the rest of that list). `SlotImage` renders the file when it is present and a paper placeholder when it is not. Do not invent a different filename.
+
+## Photographs
+
+Marketing photographs live in `public/images/` and are rendered with `next/image` through `PhotoFrame`. They are editorial 35mm stills: cream, teal-black, one copper accent, no text in the frame. Native files are 1280×720 or 1152×864. `next.config.ts` caps image widths at 1280 so a retina layout does not ask the optimizer to invent pixels. Use `object-cover`, a real `sizes` value, and the alt text stored on each photo. Do not place a photograph as the only explanation of a module. The sentence still has to do the work.
+
 ## Voice
 
 Copy names the desk, the record, and the constraint. Prefer “the invoice keeps the claim status next to the lines” over “streamline your revenue cycle.” Do not describe MediCore as a demo, sample, portfolio, or pitch anywhere in the interface. Prices on `/pricing` are the commercial tiers.

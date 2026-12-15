@@ -40,8 +40,11 @@ export function SiteFooter() {
             <Link href="/register" className="hover:text-paper">
               Create an organization
             </Link>
-            <Link href="/security" className="hover:text-paper">
-              Security
+            <Link href="/privacy" className="hover:text-paper">
+              Privacy
+            </Link>
+            <Link href="/terms" className="hover:text-paper">
+              Terms
             </Link>
           </p>
         </div>

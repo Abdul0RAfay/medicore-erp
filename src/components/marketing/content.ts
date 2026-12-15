@@ -1,66 +1,66 @@
 export const productLinks = [
   {
-    href: "/product#records",
-    title: "Patient records",
+    href: "/product/clinical",
+    title: "Clinical records",
     text: "Demographics, allergies, vitals, notes, and prescriptions on one chart.",
   },
   {
-    href: "/product#scheduling",
+    href: "/product/scheduling",
     title: "Scheduling",
     text: "A week board, doctor hours, and a status from booked to complete.",
   },
   {
-    href: "/product#billing",
-    title: "Billing & claims",
-    text: "Invoice lines, payments, and the claim status sitting on the same bill.",
-  },
-  {
-    href: "/product#pharmacy",
+    href: "/product/pharmacy",
     title: "Pharmacy & inventory",
     text: "Catalog, suppliers, reorder levels, and a dispense that moves the count.",
   },
   {
-    href: "/product#laboratory",
+    href: "/product/lab",
     title: "Laboratory",
     text: "Test catalog, orders, and results the floor can read without a phone call.",
   },
   {
-    href: "/product#staff",
-    title: "Staff & HR",
-    text: "Departments, a directory, and the weekly roster the charge nurse opens.",
+    href: "/product/billing",
+    title: "Billing & claims",
+    text: "Invoice lines, payments, and the claim status sitting on the same bill.",
   },
   {
-    href: "/product#analytics",
-    title: "Analytics",
-    text: "The figures for the role that signed in — not a dashboard of everything.",
+    href: "/product/staff",
+    title: "Staff & roster",
+    text: "Departments, a directory, and the weekly roster the charge nurse opens.",
   },
 ] as const;
 
 export const solutionLinks = [
   {
-    href: "/solutions#hospitals",
+    href: "/solutions/hospitals",
     title: "Hospitals",
     text: "Wards, a night roster, pharmacy, lab, and a bill that leaves with the chart.",
   },
   {
-    href: "/solutions#clinics",
-    title: "Multi-specialty clinics",
-    text: "Several services, one front desk, and a schedule that does not double-book a room.",
+    href: "/solutions/clinic-networks",
+    title: "Clinic networks",
+    text: "Several sites, one front desk pattern, and a schedule that does not double-book a clinician.",
   },
   {
-    href: "/solutions#labs",
-    title: "Diagnostic labs",
+    href: "/solutions/diagnostic-centers",
+    title: "Diagnostic centres",
     text: "Orders in, specimens collected, results back on the chart that asked.",
-  },
-  {
-    href: "/solutions#pharmacies",
-    title: "Pharmacies",
-    text: "What was prescribed, what is on the shelf, and what can actually be handed over.",
   },
 ] as const;
 
+export const moreLinks = [
+  { href: "/resources", title: "Journal", text: "Essays on the discharge bill, the roster, the shelf, and the audit row." },
+  { href: "/integrations", title: "Integrations", text: "What sits beside MediCore, and what the product does not connect to." },
+  { href: "/faq", title: "FAQ", text: "Tenancy, claims, roles, and the controls we do not claim." },
+  { href: "/changelog", title: "Changelog", text: "What changed in the product, dated." },
+  { href: "/careers", title: "Careers", text: "Open roles. Implementation, clinical product, and the security review." },
+  { href: "/partners", title: "Partners", text: "Groups who implement MediCore in a building they already know." },
+  { href: "/about", title: "About", text: "What we build, and how an implementation actually runs." },
+] as const;
+
 export const metrics = [
-  { value: "18 min", label: "Median door-to-room", note: "St. Brigid, weekday mornings, last quarter" },
+  { value: "18 min", label: "Door to room, in the story", note: "A fictional morning at Northbridge, not a published study" },
   { value: "214", label: "Beds on one tenant", note: "Ward roster and the bill stay in the same organization" },
   { value: "6", label: "Desks on one chart", note: "Reception, nursing, physician, lab, pharmacy, billing" },
   { value: "8", label: "Roles, not one login", note: "Each person opens the work their job actually does" },
@@ -278,19 +278,19 @@ export const testimonials = [
     quote:
       "We stopped keeping the discharge list in a spreadsheet the week the invoice was issued from the same chart the ward had just closed.",
     name: "Helen Okoye",
-    role: "Director of revenue cycle, St. Brigid Medical Center",
+    role: "Director of revenue cycle, Northbridge (fictional)",
   },
   {
     quote:
       "The night charge opens the roster, not a group text. If pharmacy is dark, the shift says so before the ED calls down.",
     name: "Martin Ellison",
-    role: "House supervisor, St. Brigid Medical Center",
+    role: "House supervisor, Northbridge (fictional)",
   },
   {
     quote:
       "I do not want every module. I want today’s patients and a note that already knows the allergy. That is the screen I get.",
     name: "Dr. Amira Shah",
-    role: "Internal medicine",
+    role: "Internal medicine, Northbridge (fictional)",
   },
 ] as const;
 
@@ -509,18 +509,24 @@ export const footerColumns = [
   {
     title: "Company",
     links: [
+      { href: "/customers", label: "Customers" },
       { href: "/pricing", label: "Pricing" },
       { href: "/security", label: "Security" },
-      { href: "/customers", label: "Customers" },
       { href: "/about", label: "About" },
+      { href: "/careers", label: "Careers" },
+      { href: "/partners", label: "Partners" },
       { href: "/contact", label: "Book a walkthrough" },
     ],
   },
   {
-    title: "Journal",
+    title: "Library",
     links: [
-      { href: "/resources", label: "All essays" },
-      ...posts.map((post) => ({ href: `/resources/${post.slug}`, label: post.title })),
+      { href: "/resources", label: "Journal" },
+      { href: "/integrations", label: "Integrations" },
+      { href: "/faq", label: "FAQ" },
+      { href: "/changelog", label: "Changelog" },
+      { href: "/privacy", label: "Privacy" },
+      { href: "/terms", label: "Terms" },
     ],
   },
 ] as const;

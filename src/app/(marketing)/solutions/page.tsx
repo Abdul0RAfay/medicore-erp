@@ -1,16 +1,36 @@
 import Link from "next/link";
 
-import { solutions } from "@/components/marketing/content";
-import { FloorPlate, InvoiceMock, LabMock, PharmacyMock, ScheduleMock } from "@/components/marketing/mocks";
+import { PhotoFrame } from "@/components/marketing/photos";
 import { Band, CtaBand, Eyebrow } from "@/components/marketing/sections";
+import { pageMeta } from "@/lib/page-meta";
 
-const figures = [FloorPlate, ScheduleMock, LabMock, PharmacyMock] as const;
+const BUILDINGS = [
+  {
+    href: "/solutions/hospitals",
+    photo: "hospital" as const,
+    title: "Hospitals",
+    text: "Wards, a night roster, a pharmacy count, a lab queue, and a bill that leaves with the chart.",
+  },
+  {
+    href: "/solutions/clinic-networks",
+    photo: "clinic" as const,
+    title: "Clinic networks",
+    text: "Several sites, one pattern at the desk, and a clinician who cannot be booked twice.",
+  },
+  {
+    href: "/solutions/diagnostic-centers",
+    photo: "diagnostics" as const,
+    title: "Diagnostic centres",
+    text: "The order that went out is the result that comes back. The analyzer stays the analyzer.",
+  },
+];
 
-export const metadata = {
+export const metadata = pageMeta({
   title: "Solutions",
-  description:
-    "How MediCore runs a hospital, a multi-specialty clinic, a diagnostic lab, and a pharmacy — the desks, not a slogan.",
-};
+  description: "How MediCore runs a hospital, a clinic network, and a diagnostic centre.",
+  path: "/solutions",
+  image: "hospital",
+});
 
 export default function SolutionsPage() {
   return (
@@ -18,61 +38,52 @@ export default function SolutionsPage() {
       <Band innerClassName="pt-14 md:pt-20">
         <Eyebrow>Solutions</Eyebrow>
         <div className="mt-4 grid items-end gap-8 lg:grid-cols-12">
-          <h1 className="text-[clamp(2.8rem,6vw,4.8rem)] leading-[0.92] text-balance lg:col-span-8">
-            Four kinds of building. The same rule: one organization.
+          <h1 className="text-[clamp(2.8rem,6vw,4.6rem)] leading-[0.92] text-balance lg:col-span-8">
+            Three kinds of building. The same rule: one organization.
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground lg:col-span-4">
-            A hospital needs a night roster. A clinic needs a front desk that does not double-book.
-            A lab needs a queue. A pharmacy needs a count. The product does not pretend those are the same morning.
+            A hospital needs a night roster. A clinic network needs a front desk that does not double-book. A diagnostic centre needs a queue. Pharmacy lives on the product page, because the shelf is a desk, not a building type.
           </p>
         </div>
       </Band>
-
-      {solutions.map((solution, index) => {
-        const Figure = figures[index] ?? InvoiceMock;
-        return (
-          <Band key={solution.id} id={solution.id} tone={index % 2 === 0 ? "card" : "paper"}>
-            <div className="grid gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <p className="text-[0.72rem] tracking-[0.18em] text-copper uppercase">
-                  {solution.index} · {solution.eyebrow}
-                </p>
-                <h2 className="mt-3 text-4xl text-balance md:text-[2.7rem] md:leading-[1.05]">{solution.title}</h2>
-                <p className="mt-4 text-base leading-relaxed text-ink/80">{solution.lede}</p>
-                {solution.paragraphs.map((paragraph) => (
-                  <p key={paragraph.slice(0, 24)} className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                    {paragraph}
-                  </p>
-                ))}
-                <dl className="mt-8 grid border border-rule sm:grid-cols-3">
-                  {solution.facts.map(([label, value]) => (
-                    <div key={label} className="border-b border-rule px-4 py-4 last:border-b-0 sm:border-r sm:border-b-0 sm:last:border-r-0">
-                      <dt className="text-[10px] tracking-[0.16em] text-muted-foreground uppercase">{label}</dt>
-                      <dd className="mt-2 text-sm">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-              <div className="lg:col-span-5">
-                {Figure === FloorPlate ? <FloorPlate /> : <Figure />}
-                {index === 0 ? (
-                  <p className="mt-4 text-sm">
-                    <Link href="/customers" className="underline decoration-copper underline-offset-4">
-                      Read how St. Brigid retired the discharge workbook
-                    </Link>
-                  </p>
-                ) : null}
-              </div>
-            </div>
-          </Band>
-        );
-      })}
-
+      <Band tone="card" innerClassName="py-12 md:py-16">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <Link href={BUILDINGS[0].href} className="group lg:col-span-7">
+            <PhotoFrame id={BUILDINGS[0].photo} priority ratio="aspect-[4/3]" sizes="(min-width: 1024px) 680px, 100vw" />
+            <h2 className="mt-4 text-4xl group-hover:text-teal">{BUILDINGS[0].title}</h2>
+            <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">{BUILDINGS[0].text}</p>
+          </Link>
+          <div className="grid gap-8 lg:col-span-5">
+            {BUILDINGS.slice(1).map((item) => (
+              <Link key={item.href} href={item.href} className="group">
+                <PhotoFrame id={item.photo} ratio="aspect-[16/9]" sizes="(min-width: 1024px) 420px, 100vw" />
+                <h2 className="mt-3 text-2xl group-hover:text-teal">{item.title}</h2>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </Band>
+      <Band>
+        <div className="grid gap-8 lg:grid-cols-2">
+          <PhotoFrame id="pharmacy" ratio="aspect-[4/3]" sizes="(min-width: 1024px) 520px, 100vw" />
+          <div>
+            <Eyebrow>Pharmacy</Eyebrow>
+            <h2 className="mt-3 text-4xl">The shelf is a desk inside the building.</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Hospitals and some clinics run their own window. A retail pharmacy is the same queue: active prescriptions, a count, a supplier. It does not need a fourth solutions page to be real.
+            </p>
+            <Link href="/product/pharmacy" className="mt-4 inline-block text-sm underline decoration-copper underline-offset-4">
+              Pharmacy and inventory
+            </Link>
+          </div>
+        </div>
+      </Band>
       <CtaBand
-        title="Name the building. We will start from that desk."
-        text="Hospital, clinic, lab, or pharmacy — the walkthrough follows the queue you already have, not a tour of every screen."
+        title="Name the building. We start from that desk."
+        text="Hospital, clinic network, or diagnostic centre. The hour follows the queue you already have."
         primary={{ href: "/contact", label: "Book a walkthrough" }}
-        secondary={{ href: "/customers", label: "Customer stories" }}
+        secondary={{ href: "/customers", label: "Fictional organisations" }}
       />
     </>
   );
