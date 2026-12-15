@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { metrics, modules, roles, workflow } from "@/components/marketing/content";
+import { metrics, modules, roles } from "@/components/marketing/content";
 import { DashboardMock } from "@/components/marketing/mocks";
 import { PhotoFrame } from "@/components/marketing/photos";
 import { Band, CtaBand, Eyebrow, MetricStrip } from "@/components/marketing/sections";
@@ -19,11 +19,31 @@ const MODULE_HREFS: Record<string, string> = {
   analytics: "/product#analytics",
 };
 
-const BEATS: { slot: SlotName; step: (typeof workflow)[number] }[] = [
-  { slot: "home-workflow-intake", step: workflow[0] },
-  { slot: "home-workflow-consult", step: workflow[1] },
-  { slot: "home-workflow-dispense", step: workflow[3] },
-  { slot: "home-workflow-discharge", step: workflow[4] },
+const BEATS: { slot: SlotName; index: string; title: string; text: string }[] = [
+  {
+    slot: "home-workflow-intake",
+    index: "01",
+    title: "Reception finds the chart",
+    text: "The clipboard is the search: name, MRN, or phone. The visit is booked against a doctor who is actually on the board that hour.",
+  },
+  {
+    slot: "home-workflow-consult",
+    index: "02",
+    title: "The note is written in the room",
+    text: "The physician examines, then writes. Allergies are already on the chart, so the note does not start from a blank page. Nursing’s vitals are on that same record.",
+  },
+  {
+    slot: "home-workflow-dispense",
+    index: "03",
+    title: "Pharmacy hands over what the shelf holds",
+    text: "The bag crosses the hatch only after the count is checked. Dispensing then moves the quantity on hand. The lab result, if one was ordered, is already on the visit.",
+  },
+  {
+    slot: "home-workflow-discharge",
+    index: "04",
+    title: "The patient and the bill leave together",
+    text: "A nurse walks them to the door. Accounts issue the invoice from the same MRN, with the claim status on that bill, not from a workbook rebuilt at 6 p.m.",
+  },
 ];
 
 export const metadata = {
@@ -97,9 +117,9 @@ export default function HomePage() {
                 <SlotImage name={beat.slot} sizes="(min-width: 1024px) 640px, 100vw" ratio="aspect-[16/9]" />
               </div>
               <div className={index % 2 === 1 ? "lg:order-1 lg:col-span-4" : "lg:col-span-4 lg:col-start-9"}>
-                <p className="font-display text-3xl text-copper tabular-nums">{beat.step.index}</p>
-                <h3 className="mt-2 text-3xl">{beat.step.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{beat.step.text}</p>
+                <p className="font-display text-3xl text-copper tabular-nums">{beat.index}</p>
+                <h3 className="mt-2 text-3xl">{beat.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{beat.text}</p>
               </div>
             </li>
           ))}
